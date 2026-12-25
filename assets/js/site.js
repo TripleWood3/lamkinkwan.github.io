@@ -20,111 +20,25 @@
     });
   }
 
-  const field = document.getElementById("hero-field");
-  if (field && field.getContext) {
-    const ctx = field.getContext("2d");
-    const shards = [];
-    const colors = ["#d6ff3f", "#ff6a3d", "#7ad7ff", "#efe8d6"];
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-
-    function resize() {
-      width = field.clientWidth;
-      height = field.clientHeight;
-      const ratio = window.devicePixelRatio || 1;
-      field.width = Math.floor(width * ratio);
-      field.height = Math.floor(height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    }
-
-    function bounds() {
-      return {
-        minX: 0,
-        maxX: width,
-        minY: 0,
-        maxY: height,
-      };
-    }
-
-    function seed() {
-      shards.length = 0;
-      const area = bounds();
-      const count = Math.max(16, Math.floor(((area.maxX - area.minX) * (area.maxY - area.minY)) / 22000));
-      for (let i = 0; i < count; i += 1) {
-        shards.push({
-          x: area.minX + Math.random() * (area.maxX - area.minX),
-          y: area.minY + Math.random() * (area.maxY - area.minY),
-          size: 6 + Math.random() * 16,
-          speed: 0.15 + Math.random() * 0.45,
-          drift: (Math.random() - 0.5) * 0.3,
-          rot: Math.random() * Math.PI,
-          spin: (Math.random() - 0.5) * 0.01,
-          color: colors[i % colors.length],
-        });
-      }
-    }
-
-    function paint(animate) {
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#0b0c0a";
-      ctx.fillRect(0, 0, width, height);
-      const area = bounds();
-      shards.forEach(function (shard) {
-        if (animate) {
-          shard.y -= shard.speed;
-          shard.x += shard.drift;
-          shard.rot += shard.spin;
-          if (shard.y < area.minY - 20) shard.y = area.maxY + 20;
-          if (shard.y > area.maxY + 20) shard.y = area.minY - 20;
-          if (shard.x < area.minX - 20) shard.x = area.maxX + 20;
-          if (shard.x > area.maxX + 20) shard.x = area.minX - 20;
-        }
-        ctx.save();
-        ctx.translate(shard.x, shard.y);
-        ctx.rotate(shard.rot);
-        ctx.globalAlpha = 0.22;
-        ctx.fillStyle = shard.color;
-        ctx.beginPath();
-        ctx.moveTo(0, -shard.size);
-        ctx.lineTo(shard.size * 0.7, shard.size * 0.6);
-        ctx.lineTo(-shard.size * 0.7, shard.size * 0.6);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      });
-    }
-
-    function draw() {
-      paint(true);
-      frame = window.requestAnimationFrame(draw);
-    }
-
-    resize();
-    seed();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      paint(false);
-    } else {
-      draw();
-    }
-    window.addEventListener("resize", function () {
-      resize();
-      seed();
-    });
-  }
-
   const filterButtons = document.querySelectorAll("[data-filter]");
   const cards = document.querySelectorAll(".work-card");
+  const workCount = document.querySelector("[data-work-count]");
   filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       const filter = button.getAttribute("data-filter");
+      let visible = 0;
       filterButtons.forEach(function (other) {
         other.setAttribute("aria-pressed", other === button ? "true" : "false");
       });
       cards.forEach(function (card) {
         const kinds = (card.getAttribute("data-kinds") || "").split(/\s+/);
-        card.hidden = filter !== "all" && kinds.indexOf(filter) === -1;
+        const show = filter === "all" || kinds.indexOf(filter) !== -1;
+        card.hidden = !show;
+        if (show) visible += 1;
       });
+      if (workCount) {
+        workCount.textContent = visible + (visible === 1 ? " work" : " works");
+      }
     });
   });
 
