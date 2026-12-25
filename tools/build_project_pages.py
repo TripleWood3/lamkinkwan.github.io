@@ -28,7 +28,6 @@ PROJECTS = [
         "date": "2025",
         "paragraphs": [
             "An app for people with special dietary needs.",
-            "Role: UIUX Designer, Video Editor.",
         ],
         "media": [
             {"type": "youtube", "src": "https://www.youtube.com/embed/KndL-6-yqfg?si=erT7MRNR_QdBDX_F", "title": "KaolaEAT"}
@@ -42,7 +41,6 @@ PROJECTS = [
         "date": "2025",
         "paragraphs": [
             "The story of a flying squirrel exploring a world above the clouds.",
-            "Role: Animator, 3D Modeler, Video Editor, Sound Effect.",
         ],
         "media": [
             {"type": "youtube", "src": "https://www.youtube.com/embed/1bCoYbbFFnE?si=37uZyhzML07Ycy9L", "title": "Flying Squirrel Above The Cloud"},
@@ -59,7 +57,6 @@ PROJECTS = [
         "date": "2024",
         "paragraphs": [
             "The group project is inspired by the dungeon game. That the idea is to bring that style to real life.",
-            "Role: After Effect Editor",
         ],
         "media": [
             {"type": "youtube", "src": "https://www.youtube.com/embed/uH9F2_y1wz0?si=IjS1KdhlXkH4DdHA", "title": "Installation Rookie Santa animation"}
@@ -73,7 +70,6 @@ PROJECTS = [
         "date": "2024",
         "paragraphs": [
             "Among all children’s childhood, they believed that Christmas Santa is real. Rookie Santa is an interactive installation game where players assume the role of Santa Claus, who must grant a child’s Christmas wishes. The installation combines a virtual video game and a puzzle-solving game room. The player would finish the virtual video game then proceed to the game room. The player would have to accomplish three tasks when they arrive at the game room: delivering the gift, placing the books back on the bookshelf and finishing the child’s homework.",
-            "Role: Unity Game Designer and programmer. Circut",
         ],
         "media": [
             {"type": "youtube", "src": "https://www.youtube.com/embed/iN6J1FhsmDg?si=tY2nXKB4IGgm6I3F", "title": "Installation Rookie Santa"},
@@ -185,7 +181,6 @@ PROJECTS = [
         "date": "2024",
         "paragraphs": [
             "This is a competitive board game. The goal is to be the first player to build a building with 10 blocks. This main idea is about balancing their actions between building blocks and hindering other players.",
-            "Role: Game Design, Graphic Design and 3D Animation",
         ],
         "media": [
             {"type": "image", "src": "assets/img/BoardGameBuildingABuilding/Building A Building_photos 1.jpeg", "alt": "Building A Building"},
