@@ -315,33 +315,7 @@ input {
 }
 
 .about-grid {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 36px;
-  align-items: start;
-}
-
-.portrait {
-  margin: 0;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.portrait img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  filter: grayscale(0.15) contrast(1.05);
-}
-
-.portrait figcaption {
-  padding: 12px 14px;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  display: block;
 }
 
 .about-copy h3 {
@@ -359,7 +333,7 @@ input {
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -748,6 +722,10 @@ input {
   .work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -772,7 +750,6 @@ input {
     display: flex;
   }
 
-  .about-grid,
   .resume-grid,
   .project-layout,
   .contact-strip {
