@@ -140,7 +140,7 @@ input {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(280px, 0.86fr) minmax(320px, 1.14fr);
+  grid-template-columns: minmax(280px, 1fr) clamp(300px, 32vw, 560px) minmax(72px, 1fr);
   min-height: 620px;
   height: min(760px, calc(100svh - var(--hud)));
   border-bottom: 1px solid var(--line);
@@ -233,37 +233,11 @@ input {
   height: 100%;
   min-height: 100%;
   overflow: hidden;
-  background: var(--paper-2);
-  border-left: 1px solid var(--line);
-}
-
-.hero-reel::before,
-.hero-reel::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  height: 42px;
-  pointer-events: none;
-}
-
-.hero-reel::before {
-  top: 0;
-  background: linear-gradient(var(--paper-2), transparent);
-}
-
-.hero-reel::after {
-  bottom: 0;
-  background: linear-gradient(transparent, var(--paper-2));
+  background: transparent;
 }
 
 .hero-reel-track {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
   height: 100%;
-  padding: 10px;
 }
 
 .hero-reel-col {
@@ -271,19 +245,14 @@ input {
   flex-direction: column;
   min-width: 0;
   will-change: transform;
-  animation: reel-up 46s linear infinite;
-}
-
-.hero-reel-col.is-reverse {
-  animation-name: reel-down;
-  animation-duration: 52s;
+  animation: reel-up 64s linear infinite;
 }
 
 .hero-reel-set {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 10px;
+  gap: 12px;
+  padding-bottom: 12px;
 }
 
 .hero-reel-set img {
@@ -291,17 +260,11 @@ input {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--sheet);
-  border: 1px solid var(--line);
 }
 
 @keyframes reel-up {
   from { transform: translateY(0); }
   to { transform: translateY(-50%); }
-}
-
-@keyframes reel-down {
-  from { transform: translateY(-50%); }
-  to { transform: translateY(0); }
 }
 
 .section {
@@ -753,12 +716,12 @@ input {
   }
 
   .hero-reel {
-    width: 100%;
+    width: min(100% - 56px, 420px);
     height: auto;
     min-height: 280px;
     aspect-ratio: 4 / 3;
-    border-left: 0;
-    border-top: 1px solid var(--line);
+    margin: 8px auto 36px;
+    border: 0;
   }
 
   .hero-reel-track {
@@ -808,8 +771,7 @@ input {
     scroll-behavior: auto;
   }
 
-  .hero-reel-col,
-  .hero-reel-col.is-reverse {
+  .hero-reel-col {
     animation: none;
     transform: none;
   }
