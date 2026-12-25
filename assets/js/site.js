@@ -112,26 +112,6 @@
     });
   }
 
-  const typed = document.querySelector("[data-typed]");
-  if (typed) {
-    const words = (typed.getAttribute("data-typed") || "")
-      .split(",")
-      .map(function (word) {
-        return word.trim();
-      })
-      .filter(Boolean);
-    let index = 0;
-    if (words.length) {
-      typed.textContent = words[0];
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        window.setInterval(function () {
-          index = (index + 1) % words.length;
-          typed.textContent = words[index];
-        }, 1800);
-      }
-    }
-  }
-
   const filterButtons = document.querySelectorAll("[data-filter]");
   const cards = document.querySelectorAll(".work-card");
   filterButtons.forEach(function (button) {

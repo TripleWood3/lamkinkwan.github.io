@@ -310,7 +310,6 @@ def page(project, prev_project, next_project):
 
   <footer class="site-footer">
     <span>Lam Kin Kwan</span>
-    <span>Game Designer &amp; Game Developer</span>
   </footer>
   <script src="assets/js/site.js"></script>
 </body>
@@ -349,7 +348,6 @@ def leftover(title, body):
   </main>
   <footer class="site-footer">
     <span>Lam Kin Kwan</span>
-    <span>Game Designer &amp; Game Developer</span>
   </footer>
 </body>
 </html>

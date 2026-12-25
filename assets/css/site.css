@@ -206,36 +206,21 @@ input {
   background: var(--lime);
 }
 
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+
 .hero h1 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(3.4rem, 11vw, 8.4rem);
-  line-height: 0.86;
-  letter-spacing: -0.06em;
-}
-
-.hero h1 span {
-  display: block;
-}
-
-.hero-role {
-  margin: 22px 0 0;
-  max-width: 34rem;
-  color: var(--paper-dim);
-  font-size: 1.15rem;
-}
-
-.typed-line {
-  margin: 18px 0 0;
-  font-family: var(--mono);
-  font-size: 1rem;
-  color: var(--paper);
-}
-
-.typed-line strong {
-  color: var(--coral);
-  font-weight: 500;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-align: right;
 }
 
 .hero-actions {
@@ -359,28 +344,6 @@ input {
 
 .facts a {
   color: var(--paper);
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.skills li {
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  background: rgba(214, 255, 63, 0.04);
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-}
-
-.skills span {
-  color: var(--lime);
 }
 
 .resume-grid {
@@ -762,6 +725,15 @@ input {
 
   .facts {
     grid-template-columns: 1fr;
+  }
+
+  .hero-top {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .hero h1 {
+    text-align: left;
   }
 
   .site-footer,
