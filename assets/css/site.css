@@ -140,7 +140,7 @@ input {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(280px, 1.2fr) clamp(260px, 30vw, 460px) minmax(72px, 1fr);
+  grid-template-columns: minmax(280px, 1fr) clamp(280px, 32vw, 460px) max(28px, calc((100% - var(--max)) / 2));
   align-items: stretch;
   min-height: 620px;
   height: min(760px, calc(100svh - var(--hud)));
