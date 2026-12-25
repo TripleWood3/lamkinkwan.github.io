@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("lkk-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (error) {}
+    })();
+  </script>
   <title>Inner Page — Lam Kin Kwan</title>
   <link rel="icon" href="assets/img/EnemiesDataBaseSOIcon.png">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -14,10 +23,13 @@
       <span class="brand-mark">Lam Kin Kwan</span>
       <span class="brand-sub">Hong Kong</span>
     </a>
-    <nav class="nav" id="site-nav">
-      <a href="index.html">Home</a>
-      <a href="index.html#portfolio">Work</a>
-    </nav>
+    <div class="hud-end">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+      <nav class="nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#portfolio">Work</a>
+      </nav>
+    </div>
   </header>
   <main class="section">
     <div class="section-head">
@@ -30,5 +42,6 @@
     <span>Lam Kin Kwan</span>
     <span>Hong Kong</span>
   </footer>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

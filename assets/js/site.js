@@ -1,6 +1,38 @@
 (function () {
   "use strict";
 
+  const themeKey = "lkk-theme";
+  const themeToggle = document.querySelector(".theme-toggle");
+
+  function readTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    if (dark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    try {
+      localStorage.setItem(themeKey, dark ? "dark" : "light");
+    } catch (error) {}
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeToggle.textContent = dark ? "Light" : "Dark";
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+  }
+
+  applyTheme(readTheme());
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      applyTheme(readTheme() === "dark" ? "light" : "dark");
+    });
+  }
+
   const navToggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".nav");
 

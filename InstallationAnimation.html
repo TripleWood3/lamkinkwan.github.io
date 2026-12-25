@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("lkk-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (error) {}
+    })();
+  </script>
   <title>Installation Rookie Santa — Lam Kin Kwan</title>
   <meta name="description" content="Installation Rookie Santa by Lam Kin Kwan.">
   <link rel="icon" href="assets/img/EnemiesDataBaseSOIcon.png">
@@ -19,13 +28,16 @@
       <span class="brand-mark">Lam Kin Kwan</span>
       <span class="brand-sub">Hong Kong</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#resume">Resume</a>
-      <a href="index.html#portfolio" aria-current="page">Work</a>
-    </nav>
+    <div class="hud-end">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#resume">Resume</a>
+        <a href="index.html#portfolio" aria-current="page">Work</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
