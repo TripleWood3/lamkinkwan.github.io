@@ -222,24 +222,86 @@ input {
 }
 
 .hero-copy,
-.hero-flock {
+.hero-reel {
   min-width: 0;
   max-width: 100%;
 }
 
-.hero-flock {
+.hero-reel {
   position: relative;
   width: 100%;
+  height: 100%;
   min-height: 100%;
   overflow: hidden;
   background: var(--paper-2);
   border-left: 1px solid var(--line);
 }
 
-.hero-flock canvas {
-  display: block;
-  width: 100%;
+.hero-reel::before,
+.hero-reel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 42px;
+  pointer-events: none;
+}
+
+.hero-reel::before {
+  top: 0;
+  background: linear-gradient(var(--paper-2), transparent);
+}
+
+.hero-reel::after {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--paper-2));
+}
+
+.hero-reel-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   height: 100%;
+  padding: 10px;
+}
+
+.hero-reel-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  will-change: transform;
+  animation: reel-up 46s linear infinite;
+}
+
+.hero-reel-col.is-reverse {
+  animation-name: reel-down;
+  animation-duration: 52s;
+}
+
+.hero-reel-set {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.hero-reel-set img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+}
+
+@keyframes reel-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes reel-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
 }
 
 .section {
@@ -690,12 +752,18 @@ input {
     padding: 36px 20px 28px;
   }
 
-  .hero-flock {
+  .hero-reel {
     width: 100%;
+    height: auto;
     min-height: 280px;
     aspect-ratio: 4 / 3;
     border-left: 0;
     border-top: 1px solid var(--line);
+  }
+
+  .hero-reel-track {
+    position: absolute;
+    inset: 0;
   }
 
   .hero h1 {
@@ -738,6 +806,12 @@ input {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-reel-col,
+  .hero-reel-col.is-reverse {
+    animation: none;
+    transform: none;
   }
 
   .work-media img {
