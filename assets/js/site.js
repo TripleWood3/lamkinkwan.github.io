@@ -8,12 +8,14 @@
     navToggle.addEventListener("click", function () {
       const open = nav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.style.overflow = open ? "hidden" : "";
     });
 
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         nav.classList.remove("is-open");
         navToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
       });
     });
   }
@@ -37,12 +39,11 @@
     }
 
     function bounds() {
-      const mobile = width < 760;
       return {
-        minX: mobile ? 0 : width * 0.52,
+        minX: 0,
         maxX: width,
         minY: 0,
-        maxY: mobile ? height * 0.32 : height,
+        maxY: height,
       };
     }
 
@@ -82,7 +83,7 @@
         ctx.save();
         ctx.translate(shard.x, shard.y);
         ctx.rotate(shard.rot);
-        ctx.globalAlpha = 0.38;
+        ctx.globalAlpha = 0.22;
         ctx.fillStyle = shard.color;
         ctx.beginPath();
         ctx.moveTo(0, -shard.size);
