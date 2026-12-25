@@ -222,12 +222,12 @@ input {
 }
 
 .hero-copy,
-.hero-geometry {
+.hero-flock {
   min-width: 0;
   max-width: 100%;
 }
 
-.hero-geometry {
+.hero-flock {
   position: relative;
   width: 100%;
   min-height: 100%;
@@ -236,7 +236,7 @@ input {
   border-left: 1px solid var(--line);
 }
 
-.hero-geometry svg {
+.hero-flock canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -690,7 +690,7 @@ input {
     padding: 36px 20px 28px;
   }
 
-  .hero-geometry {
+  .hero-flock {
     width: 100%;
     min-height: 280px;
     aspect-ratio: 4 / 3;
